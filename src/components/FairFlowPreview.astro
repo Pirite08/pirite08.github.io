@@ -1,0 +1,24 @@
+---
+import { sitePath } from '../data/portfolio';
+
+const steps = [
+  { id: 'original', title: '원본', caption: '첫 화면에서 유료 빠른배송이 기본으로 선택되어 있습니다.', alt: 'FairFlow QA 예제의 원본 화면. 무료 일반배송 옆에 5,000원 빠른배송이 선택된 상태'},
+  { id: 'evidence', title: '근거', caption: '판단에 사용한 선택 상태와 추가 비용을 확인합니다.', alt: 'FairFlow QA 예제에서 유료 배송이 기본으로 선택된 레이어를 강조한 화면'},
+  { id: 'revision', title: '수정안', caption: '일반배송을 기본으로 변경하고 같은 여정을 다시 검사합니다.', alt: 'FairFlow QA 예제의 수정안. 일반배송이 선택되고 주문 합계가 29,900원으로 바뀐 상태'},
+];
+---
+<figure class="fairflow-preview" data-fairflow>
+  <div class="preview-topbar">
+    <div class="preview-app"><span class="preview-icon" aria-hidden="true">F</span> FairFlow AI</div>
+    <div class="preview-tabs" role="group" aria-label="결제 화면 비교">
+      {steps.map(({id, title}, index) => <button type="button" data-fairflow-select={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled>{title}</button>)}
+    </div>
+  </div>
+  {steps.map(({id, caption, alt}, index) => (
+    <div class="preview-panel" data-fairflow-panel={id} hidden={index !== 0}>
+      <img src={sitePath(`media/fairflow-${id}.webp`)} alt={alt} width="970" height="590" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchpriority={index === 0 ? 'high' : 'low'} />
+      <p>{caption}</p>
+    </div>
+  ))}
+  <figcaption>FairFlow QA 예제 재구성</figcaption>
+</figure>

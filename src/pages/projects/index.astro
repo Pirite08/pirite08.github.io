@@ -1,0 +1,11 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/portfolio';
+---
+<SiteLayout title="프로젝트">
+  <section class="shell list-page">
+    <header class="list-intro"><h1>프로젝트</h1><p>직접 구현한 화면, 설계 과정, 결과를 기록했습니다.</p></header>
+    <div class="work-grid project-list">{projects.map(project => <ProjectCard {...project} />)}</div>
+  </section>
+</SiteLayout>

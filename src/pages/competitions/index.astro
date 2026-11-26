@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { competitions } from '../../data/portfolio';
+
+const years = Array.from(new Set(competitions.map(competition => competition.year))).sort((a, b) => b.localeCompare(a));
+---
+<SiteLayout title="대회 기록">
+  <section class="shell list-page">
+    <header class="list-intro"><h1>대회 기록</h1><p>대회를 준비하며 맡은 일과 주행 기록, 실험에서 확인한 결과를 모았습니다.</p></header>
+    {years.map(year => (
+      <section aria-labelledby={`year-${year}`} class="year-list">
+        <h2 id={`year-${year}`}>{year}</h2>
+        <div class="work-grid">{competitions.filter(item => item.year === year).map(competition => <ProjectCard {...competition} competition />)}</div>
+      </section>
+    ))}
+  </section>
+</SiteLayout>

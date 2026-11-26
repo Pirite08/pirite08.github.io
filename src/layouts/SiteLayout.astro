@@ -1,0 +1,61 @@
+---
+import { github, sitePath } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = '백승우의 AI, 로보틱스, 소프트웨어 프로젝트와 대회 기록입니다.' } = Astro.props;
+const pageTitle = title ? `${title} | 백승우` : '백승우 | AI · 로보틱스 포트폴리오';
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const navigation = [
+  { name: '프로젝트', path: 'projects/' },
+  { name: '대회 기록', path: 'competitions/' },
+  { name: '소개', path: 'about/' },
+];
+---
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <link rel="icon" href={sitePath('assets/mark.svg')} type="image/svg+xml" />
+    <link rel="stylesheet" href={sitePath('assets/portfolio.css')} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href={sitePath()} aria-label="백승우 포트폴리오 홈">
+          <img src={sitePath('assets/mark.svg')} alt="" width="35" height="35" />
+          <span>백승우</span>
+        </a>
+        <nav aria-label="주 메뉴">
+          {navigation.map(({name, path}) => <a href={sitePath(path)} aria-current={Astro.url.pathname.startsWith(sitePath(path)) ? 'location' : undefined}>{name}</a>)}
+        </nav>
+        <a class="header-github" href={github}>GitHub</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href={sitePath()}>
+          <img src={sitePath('assets/mark.svg')} alt="" width="32" height="32" />
+          <span>백승우</span>
+        </a>
+        <span>AI · 로보틱스 프로젝트와 대회 기록</span>
+        <a href={github}>GitHub / Pirite08</a>
+      </div>
+    </footer>
+    <script is:inline defer src={sitePath('assets/interactions.js')}></script>
+  </body>
+</html>

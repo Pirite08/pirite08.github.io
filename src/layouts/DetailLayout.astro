@@ -1,0 +1,29 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import { sitePath } from '../data/portfolio';
+
+interface Props {
+  title: string;
+  category: string;
+  summary: string;
+  role?: string;
+  year?: string;
+  parent?: { name: string; path: string };
+  link?: string;
+  action?: string;
+}
+const { title, summary, category, role, year, parent, link, action = 'GitHub' } = Astro.props;
+---
+<SiteLayout title={title} description={summary}>
+  <div class="shell detail-page">
+    <div class="detail-intro">
+      {parent && <a href={sitePath(parent.path)} class="breadcrumb">{parent.name}</a>}
+      <div class="detail-kicker">{category}{year && <span>{year}</span>}</div>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      {(role || link) && <div class="detail-meta">{role && <p><b>내 역할</b> {role}</p>}{link && <a class="button button-outline" href={link}>{action}</a>}</div>}
+    </div>
+    <slot name="demo" />
+    <article class="detail-content"><slot /></article>
+  </div>
+</SiteLayout>

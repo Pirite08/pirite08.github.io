@@ -1,0 +1,34 @@
+---
+import results from '../../public/media/research-results.json';
+
+const notes = [
+  '외란 경험을 포함한 세 집단은 각각 298회 성공했습니다.',
+  '질량을 늘리자 집단별 결과의 순서가 바뀌었습니다.',
+  '무작위 외란군과 임계·복구 30%군은 모두 296회 성공했습니다.',
+];
+---
+<figure class="research-demo demo-card" data-research>
+  <div class="demo-heading"><h2>조건별 성공 횟수</h2><p>Unity 2D 시뮬레이션 · 집단별 300회</p></div>
+  <div class="demo-tabs" role="group" aria-label="외란 평가 조건" data-research-tabs>
+    {results.conditions.map(({id, label}, index) => <button type="button" data-research-select={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled>{label}</button>)}
+  </div>
+  {results.conditions.map(({id, label, counts}, index) => (
+    <div data-research-panel={id} hidden={index !== 0} class="research-panel">
+      <table class="results-table">
+        <caption class="visually-hidden">{label} 평가 결과</caption>
+        <thead><tr><th scope="col">학습 데이터</th><th scope="col">성공 횟수</th><th scope="col">횟수 / {results.total}</th></tr></thead>
+        <tbody>
+          {results.groups.map((group, position) => (
+            <tr>
+              <th scope="row">{group}</th>
+              <td><div class="result-track" aria-hidden="true"><span style={`--length: ${counts[position] / results.total * 100}%`}></span></div></td>
+              <td>{counts[position]} / {results.total}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="demo-observation">{notes[index]}</p>
+    </div>
+  ))}
+  <figcaption>{results.note}</figcaption>
+</figure>

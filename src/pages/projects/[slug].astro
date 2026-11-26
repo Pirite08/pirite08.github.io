@@ -1,0 +1,29 @@
+---
+import DetailLayout from '../../layouts/DetailLayout.astro';
+import FairFlowPreview from '../../components/FairFlowPreview.astro';
+import KRouteDemo from '../../components/KRouteDemo.astro';
+import ResearchComparison from '../../components/ResearchComparison.astro';
+import { projects, sitePath } from '../../data/portfolio';
+
+export function getStaticPaths() {
+  return projects.map(project => ({params: {slug: project.slug}, props: {project}}));
+}
+const { project } = Astro.props;
+const contents = import.meta.glob('../../../content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const fragment = contents[`../../../content/${project.slug}.html`];
+if (!fragment) throw new Error(`Missing project content: ${project.slug}`);
+---
+<DetailLayout {...project} parent={{ name: '프로젝트', path: 'projects/' }}>
+  <div slot="demo" class="detail-demo">
+    {project.slug === 'fairflow' && <FairFlowPreview />}
+    {project.slug === 'k-route' && <KRouteDemo />}
+    {project.slug === 'robust-navigation' && <ResearchComparison />}
+  </div>
+  <Fragment set:html={fragment} />
+  {project.slug === 'robust-navigation' && (
+    <figure class="detail-figure">
+      <img src={sitePath('media/research-recovery.webp')} alt="2차원 환경에서 외란으로 경로를 벗어난 이동체가 통로에 다시 접근해 회복한 뒤 목표에 도착한 경로." width="1039" height="584" loading="lazy" />
+      <figcaption>저장된 평가 경로를 재구성한 연구 보고서의 회복 사례</figcaption>
+    </figure>
+  )}
+</DetailLayout>

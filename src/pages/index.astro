@@ -1,0 +1,53 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import FairFlowPreview from '../components/FairFlowPreview.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectMedia from '../components/ProjectMedia.astro';
+import { github, projects, sitePath } from '../data/portfolio';
+---
+<SiteLayout>
+  <section class="shell hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><span class="index-tick" aria-hidden="true"></span> AI · 로보틱스 포트폴리오</p>
+      <h1 id="home-title">AI가 무엇을 보고<br class="hero-break" /> 판단했는지<br class="hero-break" /> <em>확인합니다.</em></h1>
+      <p class="hero-description">백승우입니다. 판단 근거를 보여주는 Figma 플러그인과 관광 정보 챗봇을 구현하고, 외란에서 자율이동 정책이 어떻게 회복하는지 실험했습니다.</p>
+      <div class="actions">
+        <a class="button button-primary" href="#work">프로젝트 보기</a>
+        <a class="button button-outline" href={github}>GitHub</a>
+      </div>
+    </div>
+    <div class="hero-project">
+      <FairFlowPreview />
+      <div class="featured-caption">
+        <div><strong>FairFlow AI</strong><span>결제 화면 점검 플러그인</span></div>
+        <a class="text-link" href={sitePath('projects/fairflow/')}>구현 과정 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="shell home-section" aria-labelledby="work-title">
+    <div class="section-heading">
+      <div><p class="section-kicker">프로젝트</p><h2 id="work-title">웹에서 시뮬레이션까지</h2></div>
+      <a class="text-link" href={sitePath('projects/')}>전체 프로젝트</a>
+    </div>
+    <div class="work-grid">
+      {projects.slice(1).map(project => <ProjectCard {...project} />)}
+    </div>
+  </section>
+
+  <section class="shell home-section competition-section" aria-labelledby="competition-title">
+    <div class="section-heading">
+      <div><p class="section-kicker">대회 기록</p><h2 id="competition-title">2026 NCRC</h2></div>
+      <a class="text-link" href={sitePath('competitions/')}>전체 대회 기록</a>
+    </div>
+    <article class="feature-band">
+      <ProjectMedia type="2026-ncrc" />
+      <div class="feature-band-copy">
+        <p class="work-category">로봇 시뮬레이션 대회</p>
+        <h3>연습 주행을 시간순으로</h3>
+        <p>H1 연습 주행의 99초를 좌표와 큐브 수집 기록으로 탐색할 수 있습니다. Go2 72회차 학습의 결과와 기존 정책을 유지한 판단도 정리했습니다.</p>
+        <a class="button button-primary" href={sitePath('competitions/2026-ncrc/')}>대회 기록 보기</a>
+      </div>
+    </article>
+  </section>
+</SiteLayout>

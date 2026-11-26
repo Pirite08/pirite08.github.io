@@ -1,0 +1,8 @@
+---
+import DetailLayout from '../layouts/DetailLayout.astro';
+import { github } from '../data/portfolio';
+import content from '../../content/about.html?raw';
+---
+<DetailLayout title="백승우" category="소개" summary="AI의 판단 과정을 사람이 확인할 수 있는 인터페이스와, 낯선 환경에서도 동작을 회복하는 로봇에 관심이 있습니다." link={github}>
+  <Fragment set:html={content} />
+</DetailLayout>

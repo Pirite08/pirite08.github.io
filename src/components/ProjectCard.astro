@@ -1,0 +1,19 @@
+---
+import { sitePath } from '../data/portfolio';
+import ProjectMedia from './ProjectMedia.astro';
+
+interface Props { slug: string; title: string; category: string; summary: string; competition?: boolean; }
+const { slug, title, category, summary, competition = false } = Astro.props;
+const url = sitePath(`${competition ? 'competitions' : 'projects'}/${slug}/`);
+---
+<article class="work-card">
+  <a href={url} class="work-card-link">
+    <ProjectMedia type={slug} />
+    <div class="work-card-copy">
+      <div class="work-category">{category}</div>
+      <h3>{title}</h3>
+      <p>{summary}</p>
+      <span class="text-link">{competition ? '대회 기록 보기' : '프로젝트 보기'}</span>
+    </div>
+  </a>
+</article>

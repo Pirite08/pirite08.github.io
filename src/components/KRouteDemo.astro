@@ -1,0 +1,23 @@
+---
+const samples = [
+  { id: 'itinerary', label: '가족 여행', question: '가족과 1박 2일 여행 코스를 짜고 싶어.', task: '여행 일정 요청', output: '여행지와 일정 후보를 찾아 날짜별로 제안하는 흐름입니다.' },
+  { id: 'rain', label: '비 오는 날', question: '비 오는 날 갈 만한 곳을 추천해줘.', task: '실내 관광 정보 요청', output: '실내에서 이용할 수 있는 관광지 후보를 찾아 보여주는 흐름입니다.' },
+  { id: 'fallback', label: 'API 연결 실패', question: '지금 가볼 만한 여행지를 찾아줘.', task: 'API 연결 실패', output: '웹 시연을 이어갈 수 있도록 준비한 시연용 응답을 표시합니다.' },
+];
+---
+<figure class="kroute-demo demo-card" data-kroute>
+  <div class="demo-heading"><h2>질문이 화면에 표시되기까지</h2><p>웹 시연 흐름 재구성</p></div>
+  <div class="demo-tabs" role="group" aria-label="시연 유형" data-kroute-tabs>
+    {samples.map(({id, label}, index) => <button type="button" data-kroute-select={id} aria-pressed={index === 0 ? 'true' : 'false'} disabled>{label}</button>)}
+  </div>
+  {samples.map(({id, question, task, output}, index) => (
+    <div class="kroute-panel" data-kroute-panel={id} hidden={index !== 0}>
+      <ol class="chat-flow" aria-label="웹 시연 흐름">
+        <li><b>질문</b><span>{question}</span></li>
+        <li><b>API 연동</b><span>{task}</span></li>
+        <li><b>{id === 'fallback' ? '시연용 응답 처리' : '응답 표시'}</b><span>{output}</span></li>
+      </ol>
+    </div>
+  ))}
+  <figcaption>공개용 예시로 구성한 시연입니다. 관광지·일정에 대한 실시간 조회는 발생하지 않습니다.</figcaption>
+</figure>
