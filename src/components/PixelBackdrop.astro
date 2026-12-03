@@ -1,0 +1,30 @@
+---
+import { monogram } from '../scripts/pixel-backdrop.js';
+import '../styles/pixel-backdrop.css';
+
+const colors = ['#a8f3d6', '#9de7ca', '#87d8bd', '#80d4b5', '#70c6a9', '#5eb49e', '#53a597', '#45958b', '#3a817e'];
+const pixels = monogram.flatMap((row, index) => Array.from(row, cell => cell === '1' ? colors[index] : null));
+---
+<div class="pixel-backdrop" data-pixel-backdrop aria-hidden="true">
+  <div class="pixel-backdrop__scene">
+    <div class="pixel-backdrop__still">
+      <div class="pixel-backdrop__still-form">
+        <div class="pixel-backdrop__still-mesh pixel-backdrop__still-depth">
+          {pixels.map(color => <i class:list={{ filled: color }}></i>)}
+        </div>
+        <div class="pixel-backdrop__still-mesh">
+          {pixels.map(color => <i style={color ? `--tile: ${color}` : null}></i>)}
+        </div>
+      </div>
+      <span class="pixel-backdrop__still-hash">#</span>
+      <span class="pixel-backdrop__still-plus">+</span>
+      <span class="pixel-backdrop__still-dot"></span>
+    </div>
+    <canvas data-pixel-mesh></canvas>
+  </div>
+  <canvas class="pixel-backdrop__wake" data-pixel-wake></canvas>
+</div>
+
+<script>
+  import '../scripts/pixel-backdrop.js';
+</script>

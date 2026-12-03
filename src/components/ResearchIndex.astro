@@ -4,23 +4,35 @@ import '../styles/nebula-records.css';
 
 const studies = [
   {
-    art: 'control',
     category: '오프라인 강화학습',
     title: '외란 속 자율이동',
-    detail: 'Unity에서 학습 경험의 구성을 바꾼 뒤, 외란을 받은 자율이동 정책이 얼마나 회복하는지 비교했습니다.',
+    detail: 'Unity 2D 시뮬레이션에서 학습 경험 구성을 바꾼 뒤 주행 성공률을 비교했습니다.',
+    context: '0.75초 외란 조건',
+    evidence: [
+      { label: '무작위 외란군', value: '296/300회' },
+      { label: '임계·복구 30%군', value: '296/300회' },
+    ],
     href: sitePath('projects/robust-navigation/'),
   },
   {
-    art: 'vision',
     category: '컴퓨터 비전',
     title: '셔츠를 잘못 분류한 이유',
-    detail: 'Fashion-MNIST에서 Grad-CAM으로 셔츠가 잘못 분류된 사례를 살피고, 데이터 증강과 CBAM의 효과를 비교했습니다.',
+    detail: 'Fashion-MNIST에서 Grad-CAM으로 셔츠를 잘못 분류한 사례를 살피고 데이터 증강과 CBAM을 적용했습니다.',
+    context: '개선 전 기본 CNN',
+    evidence: [
+      { label: '전체 정확도', value: '91.87%' },
+      { label: '셔츠 분류 정확도', value: '77.2%' },
+    ],
   },
   {
-    art: 'quantization',
     category: '모델 경량화',
     title: '양자화 전후의 판단 변화',
-    detail: '4비트 양자화 전후의 전체 정확도와 규칙 위반 요청에 대한 응답이 어떻게 달라지는지 살폈습니다.',
+    detail: '테스트 800건에서 4비트 양자화 전후의 정확도와 규칙 위반 요청에 대한 응답을 비교했습니다.',
+    context: '4비트 양자화 전후 비교',
+    evidence: [
+      { label: '전체 정확도', value: '81.75% → 82.88%' },
+      { label: '새로 허용된 규칙 위반 요청', value: '3건' },
+    ],
   },
 ] as const;
 ---
@@ -31,15 +43,20 @@ const studies = [
   <div class="nebula-research-grid">
     {studies.map((study, index) => (
       <article class="nebula-study" data-nebula-reveal style={`--reveal-delay: ${index * 75}ms`}>
-        <div class="nebula-study-art" data-art={study.art} aria-hidden="true">
-          <div class="nebula-study-glyph"><span></span><span></span><span></span></div>
-        </div>
         <div class="nebula-study-copy">
           <p class="nebula-study-category">{study.category}</p>
           <h3>{study.title}</h3>
           <p>{study.detail}</p>
-          {'href' in study && <a class="nebula-record-link" href={study.href}>실험 설계와 결과 보기 <span aria-hidden="true">↗</span></a>}
         </div>
+        <div class="nebula-study-evidence">
+          <p class="nebula-study-context">{study.context}</p>
+          <dl>
+            {study.evidence.map(({ label, value }) => (
+              <div><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </div>
+        {'href' in study && <a class="nebula-study-link nebula-record-link" href={study.href}>실험 설계와 결과 보기 <span aria-hidden="true">↗</span></a>}
       </article>
     ))}
   </div>

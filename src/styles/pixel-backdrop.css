@@ -1,0 +1,99 @@
+.pixel-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pixel-backdrop__scene {
+  position: absolute;
+  top: 52%;
+  right: clamp(.75rem, 4vw, 4.5rem);
+  width: min(54%, 46rem);
+  aspect-ratio: 1.22;
+  transform: translateY(-50%);
+}
+
+.pixel-backdrop__scene::before {
+  position: absolute;
+  inset: 12% 4% 9%;
+  background:
+    radial-gradient(ellipse at 52% 58%, #4fc8ae19, transparent 60%),
+    radial-gradient(ellipse at 49% 38%, #a282ff13, transparent 72%);
+  content: "";
+}
+
+.pixel-backdrop canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  image-rendering: pixelated;
+}
+
+.pixel-backdrop[data-pixel-ready="true"] canvas { opacity: 1; }
+.pixel-backdrop[data-pixel-ready="true"] .pixel-backdrop__still { visibility: hidden; }
+
+.pixel-backdrop__still {
+  position: absolute;
+  inset: 0;
+}
+
+.pixel-backdrop__still-form {
+  position: absolute;
+  inset: 15% auto auto 32%;
+  width: 45%;
+  aspect-ratio: 8 / 9;
+  transform: perspective(48rem) rotateX(14deg) rotateY(-23deg) rotate(-11deg);
+}
+
+.pixel-backdrop__still-mesh {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(9, 1fr) / repeat(8, 1fr);
+}
+
+.pixel-backdrop__still-mesh i { background: var(--tile, transparent); }
+
+.pixel-backdrop__still-depth {
+  transform: translate(13%, 6%);
+}
+
+.pixel-backdrop__still-depth .filled {
+  background: #565586;
+  box-shadow: -3px -3px #575787, -6px -6px #4a4d7a, -9px -9px #4b4b7e;
+}
+
+.pixel-backdrop__still-hash,
+.pixel-backdrop__still-plus,
+.pixel-backdrop__still-dot {
+  position: absolute;
+  color: #a89cc6;
+  font: 650 clamp(1rem, 3.8vw, 3rem)/1 ui-monospace, monospace;
+}
+
+.pixel-backdrop__still-hash { top: 24%; left: 15%; transform: rotate(-12deg); }
+.pixel-backdrop__still-plus { top: 15%; right: 12%; color: #7bada6; }
+.pixel-backdrop__still-dot { right: 11%; bottom: 29%; width: .55rem; aspect-ratio: 1; background: #7a93b4; }
+
+@media (max-width: 42rem) {
+  .pixel-backdrop__scene {
+    top: auto;
+    right: 50%;
+    bottom: .5rem;
+    width: min(94%, 30rem);
+    aspect-ratio: 1.48;
+    transform: translateX(50%);
+  }
+
+  .pixel-backdrop__still-form { inset: 18% auto auto 35%; width: 34%; }
+  .pixel-backdrop__wake { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .pixel-backdrop__wake { display: none !important; }
+}

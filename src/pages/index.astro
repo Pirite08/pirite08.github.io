@@ -1,14 +1,13 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import AsciiSculpture from '../components/AsciiSculpture.astro';
-import ProfileSequence from '../components/ProfileSequence.astro';
+import PixelBackdrop from '../components/PixelBackdrop.astro';
 import Recognition from '../components/Recognition.astro';
 import ResearchIndex from '../components/ResearchIndex.astro';
 import { projects, sitePath } from '../data/portfolio';
 import { awards } from '../data/awards';
 import '../styles/nebula.css';
 
-const description = '백승우의 AI · 로보틱스 포트폴리오. 관심 분야와 수상 기록, 개인 탐구와 개발 프로젝트를 소개합니다.';
+const description = '백승우의 AI · 로보틱스 포트폴리오. 수상 기록, 개인 탐구, 프로젝트를 소개합니다.';
 const development = projects.filter(({ slug }) => slug !== 'robust-navigation');
 const starField = Array.from({ length: 92 }, (_, index) => {
   const x = ((index * 4777 + index ** 2 * 19 + 228) % 997) / 9.97;
@@ -19,52 +18,49 @@ const starField = Array.from({ length: 92 }, (_, index) => {
 });
 ---
 <SiteLayout landing description={description}>
-  <section class="nebula-hero" aria-labelledby="home-title" data-nebula-hero>
+  <section class="nebula-hero" aria-labelledby="home-title" data-bit-hero>
     <div class="nebula-sky" aria-hidden="true">
-      <div class="nebula-cloud" data-nebula-cloud></div>
+      <div class="nebula-cloud"></div>
       <div class="nebula-stars">
         {starField.map(style => <i style={style}></i>)}
       </div>
     </div>
+    <PixelBackdrop />
 
     <div class="shell nebula-hero__layout">
       <div class="nebula-hero__copy">
         <p class="nebula-hero__eyebrow">AI · 로보틱스 포트폴리오</p>
         <h1 id="home-title">백승우</h1>
-        <p class="nebula-hero__lead">AI가 어떤 근거로 판단하는지,<br class="nebula-hero__line" /> 로봇이 낯선 상황에서 어떻게 회복하는지 탐구합니다.</p>
+        <p class="nebula-hero__lead">컴퓨터 비전과 모델 경량화를 탐구하고,<br class="nebula-hero__line" /> Unity에서 로봇의 자율이동 정책을 실험했습니다.</p>
         <div class="nebula-hero__actions">
-          <a class="nebula-hero__action" href="#perspective">관심 분야 보기 <span aria-hidden="true">↓</span></a>
-          <a class="nebula-hero__secondary" href="#recognition">수상 기록 <span aria-hidden="true">↘</span></a>
+          <a class="nebula-hero__action" href="#recognition">수상 기록 보기</a>
         </div>
-      </div>
-
-      <div class="nebula-hero__sculpture">
-        <AsciiSculpture />
       </div>
     </div>
   </section>
 
-  <ProfileSequence />
   <Recognition {awards} />
   <ResearchIndex />
 
   <section class="shell nebula-work" aria-labelledby="work-title" id="work">
     <div class="nebula-work__header" data-nebula-reveal>
-      <h2 id="work-title">개발 프로젝트</h2>
-      <a href={sitePath('projects/')}>프로젝트 전체 <span aria-hidden="true">↗</span></a>
+      <h2 id="work-title">프로젝트</h2>
+      <a href={sitePath('projects/')}>전체 프로젝트</a>
     </div>
     <ul class="nebula-work__list">
-      {development.map(({ slug, title, category }, index) => (
+      {development.map(({ slug, title, category, summary }, index) => (
         <li data-nebula-reveal style={`--reveal-delay:${Math.min(index, 2) * 75}ms`}>
           <a href={sitePath(`projects/${slug}/`)}>
-            <span class="nebula-work__name">{title}</span>
-            <span class="nebula-work__category">{category}</span>
-            <span class="nebula-work__arrow" aria-hidden="true">↗</span>
+            <div>
+              <h3 class="nebula-work__name">{title}</h3>
+              <p class="nebula-work__category">{category}</p>
+            </div>
+            <p class="nebula-work__summary">{summary}</p>
+            <span class="nebula-work__detail">상세 보기</span>
           </a>
         </li>
       ))}
     </ul>
-    <a class="nebula-work__about" href={sitePath('about/')}>백승우 소개 <span aria-hidden="true">↗</span></a>
   </section>
 </SiteLayout>
 

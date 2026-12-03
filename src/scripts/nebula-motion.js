@@ -1,7 +1,5 @@
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const elements = document.querySelectorAll('[data-nebula-reveal]');
-const hero = document.querySelector('[data-nebula-hero]');
-const cloud = hero?.querySelector('[data-nebula-cloud]');
 
 if ('IntersectionObserver' in window) {
   const revealObserver = new IntersectionObserver((entries) => {
@@ -33,22 +31,4 @@ if ('IntersectionObserver' in window) {
   reduceMotion.addEventListener('change', ({ matches }) => {
     if (matches) elements.forEach(reveal);
   });
-}
-
-if (hero && cloud) {
-  let frame = 0;
-
-  function renderSky() {
-    frame = 0;
-    const shift = reduceMotion.matches ? 0 : Math.min(window.scrollY * .18, hero.offsetHeight * .16);
-    cloud.style.setProperty('--cloud-shift', `${shift}px`);
-  }
-
-  function queueSky() {
-    if (!frame) frame = requestAnimationFrame(renderSky);
-  }
-
-  window.addEventListener('scroll', queueSky, { passive: true });
-  reduceMotion.addEventListener('change', queueSky);
-  renderSky();
 }

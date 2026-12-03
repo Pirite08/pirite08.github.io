@@ -8,14 +8,24 @@
   --record-curve: cubic-bezier(.22, 1, .36, 1);
   color: var(--record-ink);
   padding-block: 5rem;
-  scroll-margin-block-start: 5rem;
 }
 
 .nebula-section-heading h2 {
+  width: fit-content;
   font-size: 3rem;
   line-height: 1;
   letter-spacing: -.055em;
   font-weight: 600;
+}
+
+.nebula-section-heading h2::after {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  margin-block-start: .75rem;
+  background: var(--record-mint);
+  box-shadow: 0 0 .6rem rgb(129 244 203 / 42%);
+  content: '';
 }
 
 .nebula-recognition {
@@ -45,7 +55,8 @@
   line-height: 1.5rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  letter-spacing: .015em;
 }
 
 .nebula-record-list { margin: 0; padding: 0; list-style: none; }
@@ -81,6 +92,8 @@
   color: var(--record-mint);
   text-decoration-color: currentColor;
 }
+
+.nebula-record-title a span { color: var(--record-violet); font-size: .875rem; }
 
 .nebula-record-detail {
   margin-block-start: .25rem;
@@ -145,94 +158,27 @@
 
 .nebula-research-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-block-start: 2rem;
 }
 
 .nebula-study {
   min-inline-size: 0;
-  display: grid;
-  grid-template-rows: auto 1fr;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--record-border);
-  border-radius: 1rem;
+  border-radius: .25rem;
   background: var(--record-surface);
   overflow: hidden;
 }
 
-.nebula-study-art {
-  --art-color: #81f4cb;
-  position: relative;
-  min-inline-size: 0;
-  block-size: clamp(7.75rem, 14vw, 10.5rem);
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  isolation: isolate;
-  background-color: #0b1126;
-}
-
-.nebula-study-art[data-art='vision'] { --art-color: #b5a1ff; }
-.nebula-study-art[data-art='quantization'] { --art-color: #9fbff5; }
-
-.nebula-study-art::before,
-.nebula-study-art::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.nebula-study-art::before {
-  background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--art-color) 23%, transparent), transparent 62%);
-}
-
-.nebula-study-art::after {
-  background-image: radial-gradient(circle, var(--art-color) 1px, transparent 1.4px);
-  background-size: 1.125rem 1.125rem;
-  mask-image: radial-gradient(ellipse at center, #000 3%, transparent 78%);
-  opacity: .24;
-}
-
-.nebula-study-glyph {
-  position: relative;
-  inline-size: 6.5rem;
-  block-size: 5rem;
-  color: var(--art-color);
-  transform-origin: center;
-  transition: transform 600ms var(--record-curve);
-}
-
-.nebula-study-glyph span {
-  position: absolute;
-  display: block;
-  inset: 0;
-  border: 1px solid currentColor;
-  box-shadow: 0 0 1rem color-mix(in srgb, currentColor 16%, transparent);
-}
-
-[data-art='control'] .nebula-study-glyph { transform: rotate(-22deg); }
-[data-art='control'] .nebula-study-glyph span { border-radius: 50%; }
-[data-art='control'] .nebula-study-glyph span:nth-child(2) { inset: .75rem .25rem; transform: rotate(57deg); opacity: .66; }
-[data-art='control'] .nebula-study-glyph span:nth-child(3) { inset: 1.875rem 2.5rem; background: currentColor; opacity: .85; }
-
-[data-art='vision'] .nebula-study-glyph { transform: rotate(9deg); }
-[data-art='vision'] .nebula-study-glyph span { border-radius: .45rem; border-style: dashed; opacity: .7; }
-[data-art='vision'] .nebula-study-glyph span:nth-child(2) { inset: .85rem 1.15rem; border-style: solid; opacity: .9; }
-[data-art='vision'] .nebula-study-glyph span:nth-child(3) { inset: 1.65rem 2.25rem; border-style: solid; background: color-mix(in srgb, currentColor 38%, transparent); }
-
-[data-art='quantization'] .nebula-study-glyph { transform: rotate(-12deg); }
-[data-art='quantization'] .nebula-study-glyph span { block-size: 2.4rem; border-radius: .4rem; transform: skewX(-18deg); }
-[data-art='quantization'] .nebula-study-glyph span:nth-child(2) { inset: 1rem .6rem auto .6rem; opacity: .72; }
-[data-art='quantization'] .nebula-study-glyph span:nth-child(3) { inset: 2rem 1.2rem auto 1.2rem; opacity: .5; }
-
 .nebula-study-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
+  display: grid;
+  align-content: start;
+  flex: 1 1 auto;
   gap: .75rem;
-  padding: 1.25rem;
+  padding: 1.5rem;
 }
 
 .nebula-study-copy h3 {
@@ -251,14 +197,49 @@
   font-weight: 550;
 }
 
-.nebula-study-copy .nebula-record-link { margin-block-start: auto; }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .nebula-study:hover .nebula-study-glyph { transform: rotate(0deg) scale(1.08); }
+.nebula-study-evidence {
+  margin-inline: 1.5rem;
+  padding-block: 1rem 1.5rem;
+  border-block-start: 1px solid var(--record-border);
 }
 
+.nebula-study-context {
+  margin-block-end: .5rem;
+  color: var(--record-muted);
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.nebula-study-evidence dl { display: grid; gap: .25rem; }
+
+.nebula-study-evidence dl > div {
+  display: flex;
+  min-block-size: 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.nebula-study-evidence dt {
+  color: var(--record-ink);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.nebula-study-evidence dd {
+  color: var(--record-mint);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.75rem;
+  white-space: nowrap;
+}
+
+.nebula-study-link { margin: -.5rem 1.5rem .75rem; }
+
 @media (prefers-reduced-motion: reduce) {
-  .nebula-study-glyph, .nebula-record-title a, .nebula-record-link { transition: none; }
+  .nebula-record-title a, .nebula-record-link { transition: none; }
 }
 
 @media (max-width: 56rem) {
@@ -266,8 +247,6 @@
   .nebula-records { padding-block: 4rem; }
   .nebula-section-heading h2 { font-size: 2.25rem; line-height: 2.5rem; }
   .nebula-research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nebula-study:first-child { grid-column: 1 / -1; grid-template-rows: 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
-  .nebula-study:first-child .nebula-study-art { block-size: 100%; min-block-size: 9rem; }
 }
 
 @media (max-width: 36rem) {
@@ -281,6 +260,7 @@
   .nebula-record-honor .nebula-record-detail { margin-block-start: 0; }
   .nebula-activity-heading { margin-block-end: .75rem; }
   .nebula-research-grid { grid-template-columns: minmax(0, 1fr); margin-block-start: 1.5rem; }
-  .nebula-study:first-child { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .nebula-study:first-child .nebula-study-art { block-size: 7.75rem; min-block-size: 0; }
+  .nebula-study-copy { padding: 1rem; }
+  .nebula-study-evidence { margin-inline: 1rem; padding-block-end: 1rem; }
+  .nebula-study-link { margin-inline: 1rem; }
 }
