@@ -1,0 +1,38 @@
+---
+import { sitePath } from '../data/portfolio';
+import replay from '../../public/media/ncrc-h1.json';
+
+const featured = replay.events.at(-1)!;
+const jumps = [replay.events[0], replay.events[3], featured];
+---
+<section class="hero-replay" aria-labelledby="hero-replay-title" data-replay data-replay-start={featured.t} data-replay-source={sitePath('media/ncrc-h1.json')} data-replay-rate="2">
+  <div class="hero-replay-header">
+    <div>
+      <p class="landing-caption">2026 NCRC · 시뮬레이션</p>
+      <h2 id="hero-replay-title" class="landing-title">H1 연습 주행</h2>
+    </div>
+    <a class="landing-text-link" href={sitePath('competitions/2026-ncrc/')}>대회 기록</a>
+  </div>
+  <div class="hero-replay-map">
+    <svg data-replay-map viewBox="0 0 680 380" role="img" aria-label="H1 연습 주행의 기록 좌표를 연결한 평면 경로">
+      <image href={sitePath('media/ncrc-route.webp')} width="680" height="380" preserveAspectRatio="xMidYMid meet"></image>
+    </svg>
+    <p class="hero-replay-event" data-replay-event-label>{featured.label}</p>
+  </div>
+  <div class="hero-replay-data">
+    <dl class="hero-replay-metrics">
+      <div><dt>시뮬레이션 시간</dt><dd data-replay-time>{featured.t.toFixed(1)}초</dd></div>
+      <div><dt>누적 점수</dt><dd data-replay-score>+{featured.score}</dd></div>
+      <div><dt>수집한 큐브</dt><dd data-replay-count>{featured.collected}/{replay.result.total}</dd></div>
+    </dl>
+    <div class="hero-replay-controls">
+      <button type="button" data-replay-toggle disabled>재생</button>
+      <input type="range" aria-label="H1 연습 주행 시간" data-replay-range min="0" max={replay.duration} step="0.1" value={featured.t} disabled />
+      <button type="button" class="hero-replay-reset" data-replay-reset disabled>처음으로</button>
+    </div>
+    <div class="hero-replay-jumps" aria-label="큐브 수집 시각">
+      {jumps.map(({t, label}) => <button type="button" aria-label={`${t.toFixed(1)}초 ${label}`} data-replay-jump={t} disabled>{t.toFixed(1)}초</button>)}
+    </div>
+    <p class="visually-hidden" data-replay-status role="status">연습 기록을 불러오는 중입니다.</p>
+  </div>
+</section>

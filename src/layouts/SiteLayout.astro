@@ -4,16 +4,22 @@ import { github, sitePath } from '../data/portfolio';
 interface Props {
   title?: string;
   description?: string;
+  landing?: boolean;
 }
 
-const { title, description = '백승우의 AI, 로보틱스, 소프트웨어 프로젝트와 대회 기록입니다.' } = Astro.props;
+const { title, description = '백승우의 AI, 로보틱스, 소프트웨어 프로젝트와 대회 기록입니다.', landing = false } = Astro.props;
 const pageTitle = title ? `${title} | 백승우` : '백승우 | AI · 로보틱스 포트폴리오';
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const shareImage = Astro.site ? new URL(sitePath('media/portfolio-share.webp'), Astro.site).href : undefined;
+const currentPath = Astro.url.pathname;
 const navigation = [
   { name: '프로젝트', path: 'projects/' },
   { name: '대회 기록', path: 'competitions/' },
   { name: '소개', path: 'about/' },
-];
+].map(({ name, path }) => {
+  const href = sitePath(path);
+  return { name, href, current: currentPath === href ? 'page' as const : currentPath.startsWith(href) ? 'location' as const : undefined };
+});
 ---
 <!doctype html>
 <html lang="ko">
@@ -21,29 +27,50 @@ const navigation = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f6f7f2" />
+    <meta name="theme-color" content={landing ? '#181818' : '#f6f7f2'} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    {shareImage && <meta property="og:image:alt" content="백승우 AI · 로보틱스 포트폴리오와 H1 연습 주행 경로" />}
+    <meta name="twitter:card" content="summary_large_image" />
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
     <link rel="icon" href={sitePath('assets/mark.svg')} type="image/svg+xml" />
     <link rel="stylesheet" href={sitePath('assets/portfolio.css')} />
+    <link rel="stylesheet" href={sitePath('assets/site-nav.css')} />
+    <slot name="head" />
     <title>{pageTitle}</title>
   </head>
-  <body>
+  <body class:list={{ 'landing-page': landing }}>
     <a class="skip-link" href="#main">본문 바로가기</a>
-    <header class="site-header">
-      <div class="shell header-inner">
-        <a class="brand" href={sitePath()} aria-label="백승우 포트폴리오 홈">
-          <img src={sitePath('assets/mark.svg')} alt="" width="35" height="35" />
+    <header class="site-nav" data-site-nav>
+      <div class="site-nav__bar">
+        <a class="site-nav__home" href={sitePath()} aria-label="백승우 포트폴리오 홈" aria-current={currentPath === sitePath() ? 'page' : undefined}>
+          <img src={sitePath('assets/mark.svg')} alt="" width="32" height="32" />
           <span>백승우</span>
         </a>
-        <nav aria-label="주 메뉴">
-          {navigation.map(({name, path}) => <a href={sitePath(path)} aria-current={Astro.url.pathname.startsWith(sitePath(path)) ? 'location' : undefined}>{name}</a>)}
+        <nav aria-label="주 메뉴" class="site-nav__links">
+          {navigation.map(({ name, href, current }) => <a href={href} aria-current={current}>{name}</a>)}
+          <a class="site-nav__github" href={github}>GitHub</a>
         </nav>
-        <a class="header-github" href={github}>GitHub</a>
+        <button class="site-nav__control" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu" data-site-menu-trigger hidden>
+          <span class="site-nav__icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
       </div>
+      <dialog id="site-menu" class="site-menu" aria-labelledby="site-menu-title" data-site-menu>
+        <div class="site-menu__head">
+          <p id="site-menu-title">백승우 포트폴리오</p>
+          <button class="site-nav__control" type="button" aria-label="메뉴 닫기" data-site-menu-close autofocus>
+            <span class="site-nav__icon" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </div>
+        <nav aria-label="주 메뉴" class="site-menu__links">
+          {navigation.map(({ name, href, current }) => <a href={href} aria-current={current}>{name}</a>)}
+          <a href={github}>GitHub</a>
+        </nav>
+      </dialog>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer">
@@ -56,6 +83,7 @@ const navigation = [
         <a href={github}>GitHub / Pirite08</a>
       </div>
     </footer>
+    <script is:inline type="module" src={sitePath('assets/site-nav.js')}></script>
     <script is:inline defer src={sitePath('assets/interactions.js')}></script>
   </body>
 </html>

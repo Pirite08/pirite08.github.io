@@ -1,0 +1,83 @@
+---
+import { projects, sitePath } from '../data/portfolio';
+
+const bySlug = Object.fromEntries(projects.map(project => [project.slug, project]));
+const examples = [
+  {
+    slug: 'fairflow',
+    label: 'FairFlow AI',
+    category: 'Figma 플러그인',
+    image: 'fairflow-evidence.webp',
+    width: 970,
+    height: 590,
+    alt: '결제 옵션의 기본 선택 상태와 추가 배송비 근거를 표시한 FairFlow 화면',
+    caption: 'Figma QA 예제 재구성',
+    evidence: '합성 평가 54건을 비교하고, 공개 서비스 자료 12건 중 근거가 부족한 11건은 보류했습니다.',
+    link: '판단 근거와 평가 보기',
+  },
+  {
+    slug: 'robust-navigation',
+    label: '자율이동 연구',
+    category: '로보틱스 · 강화학습',
+    image: 'research-results.webp',
+    width: 960,
+    height: 580,
+    alt: '0.75초 외란 조건에서 네 가지 학습 데이터 구성의 주행 성공 횟수를 비교한 그래프',
+    caption: 'Unity 2D 시뮬레이션 평가 기록',
+    evidence: '0.75초 외란에서 무작위 외란군과 임계·복구 30%군은 각각 300회 중 296회 성공했습니다.',
+    link: '외란 조건별 결과 비교',
+  },
+  {
+    slug: 'k-route',
+    label: 'K-Route AI',
+    category: 'LLM · 웹 프로토타입',
+    image: 'k-route-flow.webp',
+    width: 960,
+    height: 580,
+    alt: '여행 질문에서 멀티에이전트 API를 거쳐 응답이 화면에 표시되는 과정',
+    caption: 'API 연동 구조 재구성',
+    evidence: '외부 API가 응답을 보내는 순서대로 화면을 갱신하고, 연결에 실패했을 때도 시연 흐름이 이어지게 했습니다.',
+    link: '질문과 응답 흐름 보기',
+  },
+] as const;
+---
+<section class="work-explorer shell" id="work" aria-labelledby="work-title">
+  <header class="work-explorer-heading">
+    <h2 id="work-title">대표 프로젝트</h2>
+    <a class="work-explorer-archive" href={sitePath('projects/')}>전체 프로젝트</a>
+  </header>
+  <div class="work-explorer-grid" data-work>
+    <div class="work-picker" role="group" aria-label="프로젝트 선택" data-work-tabs>
+      {examples.map(({slug, label, category}, index) => (
+        <button type="button" class="work-option" data-work-select={slug} aria-pressed={String(index === 0)} disabled>
+          <span class="work-option-title">{label}</span>
+          <span class="work-option-category">{category}</span>
+        </button>
+      ))}
+    </div>
+    <div class="work-showcase">
+      {examples.map(({slug, image, width, height, alt, caption, evidence, link}, index) => {
+        const project = bySlug[slug];
+        return (
+          <article class="work-study" data-work-panel={slug} hidden={index !== 0}>
+            <figure class="work-study-figure">
+              <img src={sitePath(`media/${image}`)} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+              <figcaption>{caption}</figcaption>
+            </figure>
+            <div class="work-study-copy">
+              <div class="work-study-introduction">
+                <h3>{project.title}</h3>
+                <p>{project.summary}</p>
+              </div>
+              <dl>
+                <div><dt>내 역할</dt><dd>{project.role}</dd></div>
+                <div><dt>확인한 결과</dt><dd>{evidence}</dd></div>
+              </dl>
+              <a href={sitePath(`projects/${slug}/`)} class="work-study-link">{link}</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

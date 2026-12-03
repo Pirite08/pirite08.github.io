@@ -18,6 +18,12 @@ function setupPanels(name) {
     const tablist = group.querySelector(`[data-${name}-tabs], [role="tablist"]`);
     const useTabs = tablist && options.every((button) => tablist.contains(button));
     if (useTabs) tablist.setAttribute("role", "tablist");
+    const workOrientation = useTabs && name === "work" ? window.matchMedia("(min-width: 681px)") : null;
+    if (workOrientation) {
+      const refreshOrientation = () => tablist.setAttribute("aria-orientation", workOrientation.matches ? "vertical" : "horizontal");
+      refreshOrientation();
+      workOrientation.addEventListener("change", refreshOrientation);
+    }
 
     let current;
     for (const [position, button] of options.entries()) {
@@ -56,7 +62,7 @@ function setupPanels(name) {
       if (animate && !motionPreference.matches && activePanel.animate) {
         activePanel.animate(
           [{ opacity: 0.55 }, { opacity: 1 }],
-          { duration: 180, easing: "ease-out" },
+          { duration: 300, easing: "cubic-bezier(0.22,1,0.36,1)" },
         );
       }
     }
@@ -66,9 +72,12 @@ function setupPanels(name) {
       const position = options.indexOf(button);
       if (position < 0) return;
 
+      if (!workOrientation?.matches && ["ArrowUp", "ArrowDown"].includes(event.key)) return;
       const keys = {
         ArrowLeft: (position + options.length - 1) % options.length,
         ArrowRight: (position + 1) % options.length,
+        ArrowUp: (position + options.length - 1) % options.length,
+        ArrowDown: (position + 1) % options.length,
         Home: 0,
         End: options.length - 1,
       };
@@ -345,13 +354,16 @@ async function setupReplay(group) {
       if (document.hidden && frame) pause();
     });
 
-    render(0);
+    render(Number(group.dataset.replayStart) || 0);
     group.dataset.enhanced = "true";
     speak("연습 기록을 탐색할 수 있습니다.");
   } catch {
-    if (status) status.textContent = "리플레이를 불러오지 못했습니다. 페이지를 다시 열면 재시도할 수 있습니다.";
+    if (status) {
+      status.textContent = "주행 데이터를 불러오지 못했습니다. 페이지를 다시 열어 주세요.";
+      status.classList.remove("visually-hidden");
+    }
   }
 }
 
-for (const name of ["fairflow", "kroute", "research"]) setupPanels(name);
+for (const name of ["fairflow", "kroute", "research", "work"]) setupPanels(name);
 document.querySelectorAll("[data-replay]").forEach(setupReplay);

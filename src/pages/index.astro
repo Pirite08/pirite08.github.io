@@ -1,53 +1,49 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import FairFlowPreview from '../components/FairFlowPreview.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import ProjectMedia from '../components/ProjectMedia.astro';
-import { github, projects, sitePath } from '../data/portfolio';
+import HeroReplay from '../components/HeroReplay.astro';
+import WorkExplorer from '../components/WorkExplorer.astro';
+import FairFlowStory from '../components/FairFlowStory.astro';
+import { sitePath } from '../data/portfolio';
+
+const description = '백승우의 AI·로보틱스 포트폴리오. FairFlow, 자율이동 정책 연구, K-Route AI와 NCRC 로봇 연습 주행 기록을 살펴볼 수 있습니다.';
+const approachLines = ['어떤 근거로 판단했는지,', '조건이 달라져도 같은 결과가 나오는지 봅니다.'];
 ---
-<SiteLayout>
-  <section class="shell hero" aria-labelledby="home-title">
-    <div class="hero-copy">
-      <p class="hero-eyebrow"><span class="index-tick" aria-hidden="true"></span> AI · 로보틱스 포트폴리오</p>
-      <h1 id="home-title">AI가 무엇을 보고<br class="hero-break" /> 판단했는지<br class="hero-break" /> <em>확인합니다.</em></h1>
-      <p class="hero-description">백승우입니다. 판단 근거를 보여주는 Figma 플러그인과 관광 정보 챗봇을 구현하고, 외란에서 자율이동 정책이 어떻게 회복하는지 실험했습니다.</p>
-      <div class="actions">
-        <a class="button button-primary" href="#work">프로젝트 보기</a>
-        <a class="button button-outline" href={github}>GitHub</a>
-      </div>
+<SiteLayout landing description={description}>
+  <Fragment slot="head">
+    <link rel="stylesheet" href={sitePath('assets/landing.css')} />
+    <link rel="stylesheet" href={sitePath('assets/work-explorer.css')} />
+    <link rel="stylesheet" href={sitePath('assets/scroll-story.css')} />
+    <script is:inline defer src={sitePath('assets/landing-motion.js')}></script>
+    <script is:inline defer src={sitePath('assets/scroll-story.js')}></script>
+  </Fragment>
+
+  <section class="shell landing-hero" aria-labelledby="home-title">
+    <div class="landing-intro" data-enter>
+      <p class="landing-caption">백승우 · AI와 로보틱스</p>
+      <h1 id="home-title" class="landing-heading">판단의 근거를<br />추적합니다.</h1>
+      <p class="landing-lead">AI가 내린 판단의 근거를 보여주는 도구를 만들고, 예상치 못한 외란에서 로봇이 어떻게 회복하는지 실험합니다.</p>
+      <a class="landing-action" href="#work">프로젝트 둘러보기</a>
     </div>
-    <div class="hero-project">
-      <FairFlowPreview />
-      <div class="featured-caption">
-        <div><strong>FairFlow AI</strong><span>결제 화면 점검 플러그인</span></div>
-        <a class="text-link" href={sitePath('projects/fairflow/')}>구현 과정 보기</a>
-      </div>
-    </div>
+    <div class="landing-hero-visual" data-enter><HeroReplay /></div>
   </section>
 
-  <section id="work" class="shell home-section" aria-labelledby="work-title">
-    <div class="section-heading">
-      <div><p class="section-kicker">프로젝트</p><h2 id="work-title">웹에서 시뮬레이션까지</h2></div>
-      <a class="text-link" href={sitePath('projects/')}>전체 프로젝트</a>
-    </div>
-    <div class="work-grid">
-      {projects.slice(1).map(project => <ProjectCard {...project} />)}
-    </div>
+  <WorkExplorer />
+
+  <section class="shell landing-statement" aria-labelledby="statement-title">
+    <p class="landing-caption">작업에서 확인하는 것</p>
+    <h2 id="statement-title" aria-label={approachLines.join(' ')} data-word-reveal>
+      {approachLines.map(line => <span class="statement-line" aria-hidden="true">{line.split(' ').map((word, i) => <>{i > 0 && ' '}<span class="statement-word">{word}</span></>)}</span>)}
+    </h2>
   </section>
 
-  <section class="shell home-section competition-section" aria-labelledby="competition-title">
-    <div class="section-heading">
-      <div><p class="section-kicker">대회 기록</p><h2 id="competition-title">2026 NCRC</h2></div>
-      <a class="text-link" href={sitePath('competitions/')}>전체 대회 기록</a>
+  <FairFlowStory />
+
+  <section class="shell landing-next" aria-labelledby="ncrc-title">
+    <div>
+      <p class="landing-caption">로봇 대회 기록</p>
+      <h2 id="ncrc-title">2026 NCRC</h2>
+      <p>H1 연습 주행 기록과 Go2 정책을 선택한 과정을 한 페이지에 모았습니다.</p>
     </div>
-    <article class="feature-band">
-      <ProjectMedia type="2026-ncrc" />
-      <div class="feature-band-copy">
-        <p class="work-category">로봇 시뮬레이션 대회</p>
-        <h3>연습 주행을 시간순으로</h3>
-        <p>H1 연습 주행의 99초를 좌표와 큐브 수집 기록으로 탐색할 수 있습니다. Go2 72회차 학습의 결과와 기존 정책을 유지한 판단도 정리했습니다.</p>
-        <a class="button button-primary" href={sitePath('competitions/2026-ncrc/')}>대회 기록 보기</a>
-      </div>
-    </article>
+    <a class="landing-text-link" href={sitePath('competitions/2026-ncrc/')}>2026 NCRC 기록 보기</a>
   </section>
 </SiteLayout>

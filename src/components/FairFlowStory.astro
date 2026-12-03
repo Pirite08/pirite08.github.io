@@ -1,0 +1,63 @@
+---
+import { sitePath } from '../data/portfolio';
+
+const chapters = [
+  {
+    id: 'original',
+    label: '원본',
+    title: '유료 배송이 미리 선택된 화면',
+    body: '결제 화면을 열자 5,000원의 추가 비용이 드는 빠른배송이 선택되어 있었습니다. 사용자가 그대로 진행하면 주문 합계는 34,900원입니다.',
+    alt: 'QA 예제 원본. 빠른배송에 체크 표시가 있고 주문 합계는 34,900원입니다.',
+  },
+  {
+    id: 'evidence',
+    label: '근거',
+    title: '판단 근거를 레이어로 표시',
+    body: 'FairFlow는 배송 옵션의 초기 상태를 읽어 어떤 옵션에서 비용이 추가되는지 표시합니다. 검토자는 해당 레이어를 열어 판단 근거를 직접 확인할 수 있습니다.',
+    alt: 'FairFlow가 유료 배송의 초기 선택 상태를 판단 근거로 강조한 화면입니다.',
+  },
+  {
+    id: 'revision',
+    label: '수정안',
+    title: '기본 선택을 바꾼 뒤 재검사',
+    body: '이 예제에서는 무료 일반배송을 기본으로 바꿨습니다. 같은 결제 흐름에서 재검사하니 주문 합계가 29,900원으로 표시됐습니다.',
+    alt: '무료 일반배송이 선택된 수정안. 주문 합계는 29,900원입니다.',
+  },
+] as const;
+---
+<section id="fairflow-story" class="shell ff-story" data-ff-story aria-labelledby="ff-story-title">
+  <header class="ff-story-heading">
+    <p class="ff-story-label">FairFlow AI</p>
+    <h2 id="ff-story-title">결제 화면에서 판단의 근거까지</h2>
+    <p>공개 QA 예제의 한 결제 흐름을 원본, 근거, 수정안 순으로 재구성했습니다.</p>
+  </header>
+
+  <div class="ff-story-grid">
+    <ol class="ff-chapters" role="list">
+      {chapters.map(chapter => (
+        <li class="ff-chapter" data-ff-step={chapter.id} id={`fairflow-story-${chapter.id}`}>
+          <div class="ff-chapter-copy">
+            <p class="ff-story-label">{chapter.label}</p>
+            <h3>{chapter.title}</h3>
+            <p>{chapter.body}</p>
+          </div>
+          <img class="ff-chapter-inline" src={sitePath(`media/fairflow-${chapter.id}.webp`)} alt={chapter.alt} width="970" height="590" loading="lazy" decoding="async" />
+        </li>
+      ))}
+    </ol>
+
+    <div class="ff-stage" hidden>
+      <figure class="ff-stage-figure" aria-hidden="true">
+        <div class="ff-stage-images">
+          {chapters.map((chapter, index) => (
+            <img data-ff-frame={chapter.id} data-active={index === 0 ? '' : undefined} src={sitePath(`media/fairflow-${chapter.id}.webp`)} alt="" width="970" height="590" loading="lazy" decoding="async" />
+          ))}
+        </div>
+      </figure>
+      <nav class="ff-stage-navigation" aria-label="FairFlow 화면 비교 단계">
+        {chapters.map((chapter, index) => <a data-ff-anchor={chapter.id} aria-current={index === 0 ? 'step' : undefined} href={`#fairflow-story-${chapter.id}`}>{chapter.label}</a>)}
+      </nav>
+    </div>
+  </div>
+  <a class="ff-story-link" href={sitePath('projects/fairflow/')}>FairFlow 구현과 평가 보기</a>
+</section>
