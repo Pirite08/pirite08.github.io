@@ -1,0 +1,27 @@
+---
+import { sitePath } from '../data/portfolio';
+---
+<section class="research-index shell" id="personal-research" aria-labelledby="research-index-title">
+  <h2 id="research-index-title">개인 탐구</h2>
+  <article class="research-feature">
+    <div>
+      <p class="landing-caption">로보틱스 · 오프라인 강화학습</p>
+      <h3>외란을 받은 자율이동 정책은 어떻게 회복할까?</h3>
+      <p>정상 주행, 무작위 외란, 임계 상태와 복구 경험의 비율을 바꾸어 정책을 학습시켰습니다. Unity 2D 시뮬레이션에서 동일한 횟수로 주행을 비교했습니다.</p>
+      <a class="landing-text-link" href={sitePath('projects/robust-navigation/')}>실험 설계와 조건별 결과 보기</a>
+    </div>
+    <img src={sitePath('media/research-results.webp')} alt="추가 외란 0.75초 조건의 네 학습 데이터 구성별 주행 성공 횟수 비교" width="960" height="580" loading="lazy" decoding="async" />
+  </article>
+  <div class="research-notes">
+    <article>
+      <p class="landing-caption">컴퓨터 비전 · Grad-CAM</p>
+      <h3>옷 분류 모델은 왜 셔츠를 틀릴까?</h3>
+      <p>Fashion-MNIST에서 기본 CNN의 전체 정확도는 91.87%, 셔츠 분류 정확도는 77.2%였습니다. 혼동 행렬과 Grad-CAM으로 셔츠를 오분류한 사례를 살폈습니다. 데이터 증강과 CBAM을 적용한 뒤 셔츠 분류 결과가 개선됐고, 비슷한 형태의 다른 의류에서는 변화 폭이 작았습니다.</p>
+    </article>
+    <article>
+      <p class="landing-caption">모델 경량화 · 양자화</p>
+      <h3>모델을 줄인 뒤에도 같은 판단을 할까?</h3>
+      <p>테스트 800건에서 경량화 전후의 정상 요청 차단과 규칙 위반 요청 허용을 따로 집계했습니다. 4비트 양자화 후 전체 정확도는 81.75%에서 82.88%가 됐고, 이전에 차단되던 규칙 위반 요청 3건이 새로 허용됐습니다.</p>
+    </article>
+  </div>
+</section>

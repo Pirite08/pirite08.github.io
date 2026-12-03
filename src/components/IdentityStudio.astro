@@ -1,0 +1,24 @@
+---
+const interests = [
+  { id: 'evidence', name: '설명가능성', word: '근거', definition: 'AI가 어떤 정보에 기대어 판단했는지 살펴봅니다.' },
+  { id: 'recovery', name: '안정성', word: '회복', definition: '예상하지 못한 조건에서 시스템이 어떻게 회복하는지 실험합니다.' },
+  { id: 'building', name: '소프트웨어', word: '구현', definition: '판단과 실험 결과를 다른 사람도 확인할 수 있는 도구로 구현합니다.' },
+];
+---
+<section class="identity-studio" data-focus aria-labelledby="identity-title">
+  <div class="identity-header">
+    <h2 id="identity-title">관심 분야</h2>
+    <div class="identity-picker" role="group" aria-label="관심 분야 선택" data-focus-tabs>
+      {interests.map(({id, name}, index) => <button type="button" data-focus-select={id} aria-pressed={String(index === 0)} disabled>{name}</button>)}
+    </div>
+  </div>
+  {interests.map(({id, word, definition}, index) => (
+    <div class="identity-panel" data-focus-panel={id} hidden={index !== 0}>
+      <div class="identity-print" aria-hidden="true">
+        <div class="identity-cells">{Array.from({length: 16}, () => <span></span>)}</div>
+        <strong>{word}</strong>
+      </div>
+      <p>{definition}</p>
+    </div>
+  ))}
+</section>

@@ -1,6 +1,6 @@
 ---
 import DetailLayout from '../../layouts/DetailLayout.astro';
-import NcrcReplay from '../../components/NcrcReplay.astro';
+import ProjectMedia from '../../components/ProjectMedia.astro';
 import { competitions } from '../../data/portfolio';
 
 export function getStaticPaths() {
@@ -12,6 +12,6 @@ const fragment = contents[`../../../content/${competition.slug}.html`];
 if (!fragment) throw new Error(`Missing competition content: ${competition.slug}`);
 ---
 <DetailLayout {...competition} parent={{ name: '대회 기록', path: 'competitions/' }}>
-  {competition.slug === '2026-ncrc' && <div slot="demo" class="detail-demo"><NcrcReplay /></div>}
+  {competition.slug === '2026-ncrc' && <div slot="demo" class="detail-demo"><ProjectMedia type={competition.slug} variant="detail" /></div>}
   <Fragment set:html={fragment} />
 </DetailLayout>

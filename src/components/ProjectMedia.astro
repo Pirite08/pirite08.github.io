@@ -1,8 +1,14 @@
 ---
 import { sitePath } from '../data/portfolio';
 
-interface Props { type: string; }
-const { type } = Astro.props;
+interface Props { type: string; variant?: 'card' | 'detail'; }
+const { type, variant = 'card' } = Astro.props;
+const isDetail = variant === 'detail';
+const practiceResults = [
+  { label: '수집 점수', value: '+700' },
+  { label: '큐브 수집', value: '6 / 10' },
+  { label: '시뮬레이션 시간', value: '99초' },
+];
 ---
 {type === 'fairflow' && <div class="card-visual card-visual-fairflow"><img src={sitePath('media/fairflow-evidence.webp')} alt="FairFlow QA 예제의 근거 화면" width="970" height="590" loading="lazy" /></div>}
 {type === 'k-route' && (
@@ -27,8 +33,81 @@ const { type } = Astro.props;
   </div>
 )}
 {type === '2026-ncrc' && (
-  <div class="card-visual card-visual-ncrc" role="img" aria-label="H1의 연습 로그를 재구성한 2D 주행 경로">
-    <img src={sitePath('media/ncrc-route.webp')} alt="" width="960" height="580" loading="lazy" />
-    <span class="visual-caption">H1 연습 · 시뮬레이션 99초</span>
-  </div>
+  <section class:list={['practice-score', { 'practice-score-detail': isDetail }]} aria-label="H1 연습 주행 기록">
+    <div class="practice-heading">
+      {isDetail ? <h2>H1 연습 주행 기록</h2> : <p>H1 연습 주행 기록</p>}
+      <p>Isaac Sim</p>
+    </div>
+    <dl class="practice-results">
+      {practiceResults.map(({ label, value }) => (
+        <div><dt>{label}</dt><dd>{value}</dd></div>
+      ))}
+    </dl>
+    {isDetail && <p class="practice-checks">낙상 0회 · 충돌 0회</p>}
+  </section>
 )}
+
+<style>
+  .practice-score {
+    display: grid;
+    align-content: end;
+    gap: 1.5rem;
+    min-block-size: 12rem;
+    padding: 1.5rem;
+    background: #1f1f1f;
+    color: #f4f4f2;
+  }
+
+  .practice-score-detail {
+    min-block-size: 0;
+    padding: 2rem;
+    border: 1px solid #414141;
+    border-radius: 1rem;
+  }
+
+  .practice-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    font-weight: 600;
+  }
+
+  .practice-heading h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .practice-heading p:last-child,
+  .practice-results dt,
+  .practice-checks {
+    color: #b8b8b4;
+    font-size: .875rem;
+    line-height: 1.25rem;
+  }
+
+  .practice-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid #414141;
+  }
+
+  .practice-results dd {
+    margin-block-start: .25rem;
+    color: #c9ef83;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 36rem) {
+    .practice-score { padding: 1rem; }
+    .practice-results { gap: .5rem; }
+    .practice-results dd { font-size: 1.25rem; line-height: 1.75rem; }
+  }
+</style>

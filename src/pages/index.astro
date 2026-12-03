@@ -1,33 +1,38 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import HeroReplay from '../components/HeroReplay.astro';
+import IdentityStudio from '../components/IdentityStudio.astro';
+import Recognition from '../components/Recognition.astro';
+import ResearchIndex from '../components/ResearchIndex.astro';
 import WorkExplorer from '../components/WorkExplorer.astro';
 import FairFlowStory from '../components/FairFlowStory.astro';
 import { sitePath } from '../data/portfolio';
+import { awards } from '../data/awards';
+import '../styles/scroll-story.css';
+import '../styles/recognition.css';
+import '../styles/work-explorer.css';
+import '../styles/landing.css';
 
-const description = '백승우의 AI·로보틱스 포트폴리오. FairFlow, 자율이동 정책 연구, K-Route AI와 NCRC 로봇 연습 주행 기록을 살펴볼 수 있습니다.';
+const description = '백승우의 AI·로보틱스 포트폴리오입니다. 수상 및 대회 기록, 개인 탐구, 개발 프로젝트를 소개합니다.';
 const approachLines = ['어떤 근거로 판단했는지,', '조건이 달라져도 같은 결과가 나오는지 봅니다.'];
 ---
 <SiteLayout landing description={description}>
   <Fragment slot="head">
-    <link rel="stylesheet" href={sitePath('assets/landing.css')} />
-    <link rel="stylesheet" href={sitePath('assets/work-explorer.css')} />
-    <link rel="stylesheet" href={sitePath('assets/scroll-story.css')} />
     <script is:inline defer src={sitePath('assets/landing-motion.js')}></script>
     <script is:inline defer src={sitePath('assets/scroll-story.js')}></script>
   </Fragment>
 
   <section class="shell landing-hero" aria-labelledby="home-title">
     <div class="landing-intro" data-enter>
-      <p class="landing-caption">백승우 · AI와 로보틱스</p>
-      <h1 id="home-title" class="landing-heading">판단의 근거를<br />추적합니다.</h1>
-      <p class="landing-lead">AI가 내린 판단의 근거를 보여주는 도구를 만들고, 예상치 못한 외란에서 로봇이 어떻게 회복하는지 실험합니다.</p>
-      <a class="landing-action" href="#work">프로젝트 둘러보기</a>
+      <p class="landing-caption">AI · 로보틱스 포트폴리오</p>
+      <h1 id="home-title" class="landing-heading">백승우</h1>
+      <p class="landing-lead">AI가 무엇을 보고 판단하는지, 로봇이 낯선 상황에서 어떻게 회복하는지 탐구합니다.</p>
+      <a class="landing-action" href="#recognition">기록 둘러보기</a>
     </div>
-    <div class="landing-hero-visual" data-enter><HeroReplay /></div>
+    <div class="landing-hero-visual" data-enter><IdentityStudio /></div>
   </section>
 
-  <WorkExplorer />
+  <Recognition {awards} />
+  <ResearchIndex />
 
   <section class="shell landing-statement" aria-labelledby="statement-title">
     <p class="landing-caption">작업에서 확인하는 것</p>
@@ -36,14 +41,6 @@ const approachLines = ['어떤 근거로 판단했는지,', '조건이 달라져
     </h2>
   </section>
 
+  <WorkExplorer />
   <FairFlowStory />
-
-  <section class="shell landing-next" aria-labelledby="ncrc-title">
-    <div>
-      <p class="landing-caption">로봇 대회 기록</p>
-      <h2 id="ncrc-title">2026 NCRC</h2>
-      <p>H1 연습 주행 기록과 Go2 정책을 선택한 과정을 한 페이지에 모았습니다.</p>
-    </div>
-    <a class="landing-text-link" href={sitePath('competitions/2026-ncrc/')}>2026 NCRC 기록 보기</a>
-  </section>
 </SiteLayout>

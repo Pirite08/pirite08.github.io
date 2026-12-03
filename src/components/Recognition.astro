@@ -1,0 +1,64 @@
+---
+import { competitions, sitePath } from '../data/portfolio';
+
+interface RecordEntry {
+  title: string;
+  result: string;
+  year: string;
+  organizer?: string;
+  description?: string;
+  href?: string;
+}
+
+interface Props {
+  awards?: readonly RecordEntry[];
+  activities?: readonly RecordEntry[];
+}
+
+const {
+  awards = [],
+  activities = competitions.map(({slug, title, year, summary}) => ({
+    title,
+    year,
+    result: '참가',
+    description: summary,
+    href: sitePath(`competitions/${slug}/`),
+  })),
+} = Astro.props;
+
+const groups = [
+  { records: awards, kind: 'award' },
+  { records: activities, kind: 'activity' },
+].filter(({ records }) => records.length > 0);
+---
+
+{groups.length > 0 && (
+  <section class="recognition shell" id="recognition" aria-labelledby="recognition-title">
+    <header class="recognition-heading">
+      <h2 id="recognition-title">{awards.length ? '수상 기록' : '대회 기록'}</h2>
+    </header>
+
+    <div class="recognition-groups">
+      {groups.map(({records, kind}) => (
+        <div class="recognition-group">
+          {kind === 'activity' && awards.length > 0 && <h3 class="recognition-group-title">대회 활동</h3>}
+          <ol class="recognition-timeline" aria-label={kind === 'award' ? '수상 이력' : '대회 활동 이력'}>
+            {[...records].sort((a, b) => b.year.localeCompare(a.year)).map((record) => (
+              <li class="recognition-row" data-record-kind={kind}>
+                <time class="recognition-year" datetime={record.year}>{record.year}</time>
+                <div class="recognition-description">
+                  <p class="recognition-title">
+                    {record.href ? <a href={record.href}>{record.title}</a> : record.title}
+                  </p>
+                  {record.organizer && <p class="recognition-detail">{record.organizer}</p>}
+                  {record.description && <p class="recognition-detail">{record.description}</p>}
+                </div>
+                <p class="recognition-result">{record.result}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
