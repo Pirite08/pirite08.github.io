@@ -41,8 +41,8 @@ const studies = [
     <h2 id="research-index-title">개인 탐구</h2>
   </header>
   <div class="nebula-research-grid">
-    {studies.map((study, index) => (
-      <article class="nebula-study" data-nebula-reveal style={`--reveal-delay: ${index * 75}ms`}>
+    {studies.map((study) => (
+      <article class="nebula-study">
         <div class="nebula-study-copy">
           <p class="nebula-study-category">{study.category}</p>
           <h3>{study.title}</h3>

@@ -40,8 +40,8 @@ const years = [...new Set(awards.map(({year}) => year))].sort((a, b) => b.locale
         <section class="nebula-ledger-group" aria-labelledby={`awards-${year}`}>
           <h3 class="nebula-ledger-year" id={`awards-${year}`}><time datetime={year}>{year}</time></h3>
           <ul class="nebula-record-list" role="list">
-            {awards.filter(record => record.year === year).map(({title, href, organizer, description, result}, index) => (
-              <li class="nebula-record-row" data-nebula-reveal style={`--reveal-delay: ${index * 65}ms`}>
+            {awards.filter(record => record.year === year).map(({title, href, organizer, description, result}) => (
+              <li class="nebula-record-row">
                 <div>
                   <p class="nebula-record-title">{href ? <a href={href}>{title} <span aria-hidden="true">↗</span></a> : title}</p>
                   {description && <p class="nebula-record-detail">{description}</p>}
@@ -61,7 +61,7 @@ const years = [...new Set(awards.map(({year}) => year))].sort((a, b) => b.locale
           {awards.length > 0 && <h3 class="nebula-activity-heading">대회 활동</h3>}
           <ul class="nebula-record-list" role="list" aria-label="대회 활동 이력">
             {activities.map(({title, href, year, result}) => (
-              <li class="nebula-activity-row" data-nebula-reveal>
+              <li class="nebula-activity-row">
                 <div>
                   <p class="nebula-record-title">{title.includes(year) ? title : `${year} ${title}`}</p>
                   <p class="nebula-record-detail">{result}</p>

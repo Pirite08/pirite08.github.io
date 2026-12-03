@@ -1,0 +1,67 @@
+.pixel-wordmark {
+  display: block;
+  inline-size: 100%;
+  container-type: inline-size;
+}
+
+.pixel-wordmark__face {
+  display: grid;
+  justify-items: start;
+  padding-block: .045em;
+  color: var(--wordmark-ink, #f2f5ff);
+  font-family: var(--pixel-font, ui-monospace, Consolas, monospace);
+  font-size: clamp(2rem, 6.1vw, 6.2rem);
+  font-size: min(19.1cqi, 6.2rem);
+  font-style: normal;
+  font-weight: 500;
+  font-synthesis: none;
+  letter-spacing: -.018em;
+  line-height: .84;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+.pixel-wordmark__row,
+.pixel-wordmark__letters {
+  display: block;
+}
+
+.pixel-wordmark__row--surname {
+  color: var(--wordmark-accent, var(--accent, #98f4d2));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-wordmark__letters {
+    animation: pixel-wordmark-arrive 570ms steps(7, end) backwards;
+  }
+
+  .pixel-wordmark__row--surname .pixel-wordmark__letters {
+    animation-delay: 110ms;
+  }
+
+  @keyframes pixel-wordmark-arrive {
+    0% {
+      clip-path: inset(47% 0 0);
+      opacity: .7;
+      text-shadow: .035em 0 #bca5ff;
+      translate: 0 .16em;
+    }
+    43% {
+      clip-path: inset(9% 0 0);
+      opacity: 1;
+      text-shadow: .023em 0 #bca5ffb2;
+      translate: 0 .045em;
+    }
+    76%, 100% {
+      clip-path: inset(-20% -6% -20% 0);
+      opacity: 1;
+      text-shadow: none;
+      translate: 0;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pixel-wordmark__row { transition: translate 135ms steps(3, end); }
+  .pixel-wordmark__row:hover { translate: 0 -.024em; }
+}

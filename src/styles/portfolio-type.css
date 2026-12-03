@@ -1,0 +1,21 @@
+@font-face {
+  font-family: 'Bitcount Grid Single';
+  src: url('./bitcount-grid-single.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: 'Portfolio Pixel Hangul';
+  src: url('./galmuri11-heading.woff2') format('woff2');
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+  unicode-range: U+AC00-D7A3;
+}
+
+:root {
+  --pixel-font: 'Bitcount Grid Single', ui-monospace, Consolas, monospace;
+  --pixel-heading: 'Bitcount Grid Single', 'Portfolio Pixel Hangul', var(--font);
+}

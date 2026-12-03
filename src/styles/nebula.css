@@ -31,7 +31,27 @@
 
 .site-nav__home img,
 .site-footer .brand img { image-rendering: pixelated; }
-.landing-page .site-nav__links a { color: #d0d8ed; }
+.landing-page .site-nav__links a {
+  position: relative;
+  color: #d0d8ed;
+}
+
+.landing-page .site-nav__links a::after {
+  position: absolute;
+  inset: auto calc(50% - 2px) .16rem;
+  height: 4px;
+  background: var(--accent);
+  opacity: 0;
+  content: '';
+}
+
+.landing-page .site-nav__links a[aria-current='location'],
+.landing-page .site-menu__links a[aria-current='location'] {
+  background: #172741;
+  color: var(--accent);
+}
+
+.landing-page .site-nav__links a[aria-current='location']::after { opacity: 1; }
 
 .landing-page .site-nav__control {
   border-color: #b2bded40;
@@ -135,13 +155,17 @@
 
 .nebula-hero h1 {
   color: #f4f4ff;
-  font-family: var(--display);
-  font-size: clamp(4.7rem, 10.6vw, 9.35rem);
+  font-family: var(--pixel-heading);
+  font-synthesis: none;
+}
+
+.nebula-hero__hangul {
+  display: block;
+  margin-bottom: .57em;
+  font-size: clamp(1.42rem, 3vw, 2.35rem);
   font-weight: 700;
-  line-height: .99;
-  letter-spacing: -.085em;
-  text-shadow: 0 0 4rem #879dee30;
-  white-space: nowrap;
+  line-height: 1.1;
+  letter-spacing: -.025em;
 }
 
 .nebula-hero__lead {
@@ -194,10 +218,25 @@
   margin-bottom: clamp(1rem, 3vw, 2rem);
 }
 
-.nebula-work h2 {
+.nebula-section-heading h2,
+.nebula-work__header h2 {
+  width: fit-content;
+  font-family: var(--pixel-heading);
   font-size: clamp(2rem, 4.5vw, 3rem);
-  font-weight: 650;
-  letter-spacing: -.055em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.028em;
+}
+
+[data-nebula-reveal] h2::after {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  margin-block-start: .78rem;
+  background: var(--accent);
+  box-shadow: 0 0 .6rem #81f4cb55;
+  transform-origin: left center;
+  content: '';
 }
 
 .nebula-work__header a {
@@ -243,9 +282,10 @@
 .nebula-work__list a:is(:hover, :focus-visible)::before { opacity: 1; }
 
 .nebula-work__name {
+  font-family: 'Bitcount Grid Single', var(--font);
   font-size: clamp(1.35rem, 3.4vw, 1.9rem);
-  font-weight: 690;
-  letter-spacing: -.035em;
+  font-weight: 520;
+  letter-spacing: -.02em;
   line-height: 1.2;
 }
 
@@ -261,26 +301,20 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .nebula-hero__lead, .nebula-hero__actions { animation: nebula-intro 560ms var(--nebula-curve) both; }
-  .nebula-hero__actions { animation-delay: 90ms; }
-  [data-nebula-reveal].nebula-pending { opacity: 0; translate: 0 var(--reveal-distance, .8rem); }
-  [data-nebula-reveal].nebula-visible {
-    animation: nebula-reveal 540ms var(--reveal-delay, 0ms) var(--nebula-curve) backwards;
-  }
-  :target [data-nebula-reveal]:is(.nebula-pending, .nebula-visible) {
-    opacity: 1;
-    translate: none;
-    animation: none;
-  }
+  .nebula-hero__lead { animation-delay: 125ms; }
+  .nebula-hero__actions { animation-delay: 200ms; }
+  .landing-page .site-nav__links a::after { transition: opacity 140ms ease; }
+  [data-nebula-entered] h2::after { animation: nebula-section-rule 330ms steps(5, end) both; }
 }
 
 @keyframes nebula-intro {
-  from { opacity: 0; translate: 0 .5rem; }
+  from { opacity: .72; translate: 0 .4rem; }
   to { opacity: 1; translate: 0 0; }
 }
 
-@keyframes nebula-reveal {
-  from { opacity: 0; translate: 0 var(--reveal-distance, .8rem); }
-  to { opacity: 1; translate: 0 0; }
+@keyframes nebula-section-rule {
+  from { scale: .2 1; opacity: .6; }
+  to { scale: 1; opacity: 1; }
 }
 
 @media (max-width: 56rem) and (min-width: 42.01rem) {
@@ -296,7 +330,6 @@
     padding-block: clamp(2.35rem, 8vw, 3.2rem) 15rem;
   }
 
-  .nebula-hero h1 { font-size: clamp(4.4rem, 16.3vw, 7rem); }
   .nebula-hero__lead { max-width: 24rem; }
   .nebula-hero__line { display: none; }
 

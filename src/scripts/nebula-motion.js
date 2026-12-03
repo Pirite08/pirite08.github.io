@@ -1,34 +1,53 @@
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const elements = document.querySelectorAll('[data-nebula-reveal]');
+const headings = document.querySelectorAll('[data-nebula-reveal]');
 
 if ('IntersectionObserver' in window) {
-  const revealObserver = new IntersectionObserver((entries) => {
+  const headingObserver = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
-      if (isIntersecting) reveal(target);
+      if (!isIntersecting) continue;
+      target.setAttribute('data-nebula-entered', '');
+      headingObserver.unobserve(target);
     }
-  }, { threshold: .08 });
+  }, { threshold: .45 });
 
-  function reveal(element) {
-    if (element.classList.contains('nebula-pending')) element.classList.add('nebula-visible');
-    element.classList.remove('nebula-pending');
-    revealObserver.unobserve(element);
+  headings.forEach(heading => headingObserver.observe(heading));
+}
+
+const sectionLinks = [...document.querySelectorAll('[data-site-nav] nav a[href^="#"]')];
+const sections = [...new Set(sectionLinks.map(link => link.hash))]
+  .map(hash => document.getElementById(hash.slice(1)))
+  .filter(Boolean);
+
+if (sections.length) {
+  let frame = 0;
+  let currentSection;
+
+  function updateSection() {
+    frame = 0;
+    const readingLine = Math.min(window.innerHeight * .35, 230);
+    let active;
+
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= readingLine) active = section.id;
+    }
+
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      active = sections.at(-1).id;
+    }
+
+    if (active === currentSection) return;
+    for (const link of sectionLinks) {
+      if (link.hash.slice(1) === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    currentSection = active;
   }
 
-  if (!reduceMotion.matches) {
-    for (const element of elements) {
-      if (element.getBoundingClientRect().top > window.innerHeight) {
-        element.classList.add('nebula-pending');
-        revealObserver.observe(element);
-      }
-    }
-    document.addEventListener('focusin', ({ target }) => {
-      for (const element of elements) {
-        if (element.contains(target)) reveal(element);
-      }
-    });
+  function queueUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateSection);
   }
 
-  reduceMotion.addEventListener('change', ({ matches }) => {
-    if (matches) elements.forEach(reveal);
-  });
+  window.addEventListener('scroll', queueUpdate, { passive: true });
+  window.addEventListener('resize', queueUpdate);
+  window.addEventListener('hashchange', queueUpdate);
+  queueUpdate();
 }
