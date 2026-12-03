@@ -16,10 +16,16 @@ if (siteNav && trigger && menu && closeButton && typeof menu.showModal === 'func
   });
 
   closeButton.addEventListener('click', () => menu.close());
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a[href^="#"]')) menu.close('section');
+  });
   menu.addEventListener('close', () => {
     trigger.setAttribute('aria-expanded', 'false');
     document.documentElement.classList.remove('site-menu-open');
-    (narrow.matches ? trigger : siteNav.querySelector('.site-nav__home'))?.focus();
+    if (menu.returnValue !== 'section') {
+      (narrow.matches ? trigger : siteNav.querySelector('.site-nav__home'))?.focus();
+    }
+    menu.returnValue = '';
   });
 
   narrow.addEventListener('change', () => {

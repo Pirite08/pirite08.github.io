@@ -1,5 +1,6 @@
 ---
 import { competitions, sitePath } from '../data/portfolio';
+import '../styles/nebula-records.css';
 
 interface RecordEntry {
   title: string;
@@ -17,48 +18,60 @@ interface Props {
 
 const {
   awards = [],
-  activities = competitions.map(({slug, title, year, summary}) => ({
+  activities = competitions.map(({slug, title, year}) => ({
     title,
     year,
     result: '참가',
-    description: summary,
     href: sitePath(`competitions/${slug}/`),
   })),
 } = Astro.props;
 
-const groups = [
-  { records: awards, kind: 'award' },
-  { records: activities, kind: 'activity' },
-].filter(({ records }) => records.length > 0);
+const years = [...new Set(awards.map(({year}) => year))].sort((a, b) => b.localeCompare(a));
 ---
 
-{groups.length > 0 && (
-  <section class="recognition shell" id="recognition" aria-labelledby="recognition-title">
-    <header class="recognition-heading">
+{(awards.length > 0 || activities.length > 0) && (
+  <section class="nebula-records nebula-recognition shell" id="recognition" aria-labelledby="recognition-title">
+    <header class="nebula-section-heading" data-nebula-reveal>
       <h2 id="recognition-title">{awards.length ? '수상 기록' : '대회 기록'}</h2>
     </header>
 
-    <div class="recognition-groups">
-      {groups.map(({records, kind}) => (
-        <div class="recognition-group">
-          {kind === 'activity' && awards.length > 0 && <h3 class="recognition-group-title">대회 활동</h3>}
-          <ol class="recognition-timeline" aria-label={kind === 'award' ? '수상 이력' : '대회 활동 이력'}>
-            {[...records].sort((a, b) => b.year.localeCompare(a.year)).map((record) => (
-              <li class="recognition-row" data-record-kind={kind}>
-                <time class="recognition-year" datetime={record.year}>{record.year}</time>
-                <div class="recognition-description">
-                  <p class="recognition-title">
-                    {record.href ? <a href={record.href}>{record.title}</a> : record.title}
-                  </p>
-                  {record.organizer && <p class="recognition-detail">{record.organizer}</p>}
-                  {record.description && <p class="recognition-detail">{record.description}</p>}
+    <div class="nebula-ledger">
+      {years.map(year => (
+        <section class="nebula-ledger-group" aria-labelledby={`awards-${year}`}>
+          <h3 class="nebula-ledger-year" id={`awards-${year}`}><time datetime={year}>{year}</time></h3>
+          <ul class="nebula-record-list" role="list">
+            {awards.filter(record => record.year === year).map(({title, href, organizer, description, result}) => (
+              <li class="nebula-record-row" data-nebula-reveal>
+                <div>
+                  <p class="nebula-record-title">{href ? <a href={href}>{title}</a> : title}</p>
+                  {description && <p class="nebula-record-detail">{description}</p>}
                 </div>
-                <p class="recognition-result">{record.result}</p>
+                <div class="nebula-record-honor">
+                  <p>{result}</p>
+                  {organizer && <p class="nebula-record-detail">{organizer}</p>}
+                </div>
               </li>
             ))}
-          </ol>
-        </div>
+          </ul>
+        </section>
       ))}
+
+      {activities.length > 0 && (
+        <div class="nebula-ledger-activities">
+          {awards.length > 0 && <h3 class="nebula-activity-heading">대회 활동</h3>}
+          <ul class="nebula-record-list" role="list" aria-label="대회 활동 이력">
+            {activities.map(({title, href, year, result}) => (
+              <li class="nebula-activity-row" data-nebula-reveal>
+                <div>
+                  <p class="nebula-record-title">{title.includes(year) ? title : `${year} ${title}`}</p>
+                  <p class="nebula-record-detail">{result}</p>
+                </div>
+                {href && <a class="nebula-record-link" href={href}>대회 기록 보기 <span aria-hidden="true">↗</span></a>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 )}

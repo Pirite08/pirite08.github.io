@@ -10,9 +10,9 @@ interface Props {
 const { title, description = '백승우의 AI, 로보틱스, 소프트웨어 프로젝트와 대회 기록입니다.', landing = false } = Astro.props;
 const pageTitle = title ? `${title} | 백승우` : '백승우 | AI · 로보틱스 포트폴리오';
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
-const shareImage = Astro.site ? new URL(sitePath('media/portfolio-intro.webp'), Astro.site).href : undefined;
+const shareImage = Astro.site ? new URL(sitePath('media/portfolio-nebula.webp'), Astro.site).href : undefined;
 const currentPath = Astro.url.pathname;
-const navigation = [
+const innerNavigation = [
   { name: '프로젝트', path: 'projects/' },
   { name: '대회 기록', path: 'competitions/' },
   { name: '소개', path: 'about/' },
@@ -20,6 +20,12 @@ const navigation = [
   const href = sitePath(path);
   return { name, href, current: currentPath === href ? 'page' as const : currentPath.startsWith(href) ? 'location' as const : undefined };
 });
+const navigation = landing ? [
+  { name: '관심 분야', href: '#perspective', current: undefined },
+  { name: '수상 기록', href: '#recognition', current: undefined },
+  { name: '개인 탐구', href: '#research', current: undefined },
+  { name: '개발 프로젝트', href: '#work', current: undefined },
+] : innerNavigation;
 ---
 <!doctype html>
 <html lang="ko">
@@ -27,12 +33,14 @@ const navigation = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={landing ? '#181818' : '#f6f7f2'} />
+    <meta name="theme-color" content={landing ? '#080d21' : '#f6f7f2'} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     {shareImage && <meta property="og:image" content={shareImage} />}
+    {shareImage && <meta property="og:image:width" content="1200" />}
+    {shareImage && <meta property="og:image:height" content="630" />}
     {shareImage && <meta property="og:image:alt" content="백승우 AI · 로보틱스 포트폴리오 소개" />}
     <meta name="twitter:card" content="summary_large_image" />
     {canonical && <link rel="canonical" href={canonical} />}
@@ -83,7 +91,7 @@ const navigation = [
         <a href={github}>GitHub / Pirite08</a>
       </div>
     </footer>
-    <script is:inline type="module" src={sitePath('assets/site-nav.js')}></script>
+    <script src="../scripts/site-nav.js"></script>
     <script src="../scripts/interactions.js"></script>
   </body>
 </html>
